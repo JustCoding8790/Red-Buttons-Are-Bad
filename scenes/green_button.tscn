@@ -9,10 +9,11 @@
 [node name="GreenButton" type="TextureButton"]
 offset_right = 40.0
 offset_bottom = 40.0
-scale = Vector2(0.2, 0.2)
 pivot_offset = Vector2(250, 250)
 texture_normal = ExtResource("1_qoqo2")
 texture_pressed = ExtResource("2_bk8pp")
 texture_hover = ExtResource("3_7i3rx")
 texture_disabled = ExtResource("4_h6pul")
 script = ExtResource("5_q8tio")
+metadata/Hor_Bounce = 1
+metadata/Ver_Bounce = 1

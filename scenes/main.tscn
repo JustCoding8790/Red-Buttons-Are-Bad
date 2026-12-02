@@ -70,6 +70,8 @@ texture_disabled = ExtResource("4_nge10")
 script = ExtResource("7_iqyhq")
 metadata/_edit_use_anchors_ = true
 metadata/Bouncing = false
+metadata/Hor_Bounce = 1
+metadata/Ver_Bounce = 1
 
 [node name="DialogueText" type="Label" parent="HUD"]
 z_index = 9
