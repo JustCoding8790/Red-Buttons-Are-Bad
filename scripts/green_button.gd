@@ -1,5 +1,6 @@
 extends TextureButton
 
+signal player_healed
 var screen_size
 var scaled_size = size.x * scale.x
 var speed = 150
@@ -18,3 +19,7 @@ func _process(delta: float) -> void:
 		set_meta("Hor_Bounce", get_meta("Hor_Bounce") * -1)
 	if global_position.y + scaled_size >= screen_size.y  or global_position.y <= 0:
 		set_meta("Ver_Bounce", get_meta("Ver_Bounce") * -1)
+
+
+func _on_green_button_pressed() -> void:
+	player_healed.emit()

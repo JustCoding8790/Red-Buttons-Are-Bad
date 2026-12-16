@@ -17,3 +17,5 @@ texture_disabled = ExtResource("4_h6pul")
 script = ExtResource("5_q8tio")
 metadata/Hor_Bounce = 1
 metadata/Ver_Bounce = 1
+
+[connection signal="pressed" from="." to="." method="_on_green_button_pressed"]

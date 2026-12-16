@@ -16,9 +16,19 @@ func _on_red_button_pressed() -> void:
 	lives -= 1
 	life_text.text = "Lives: " + str(lives)
 	if lives <= 5:
-		settings.font_color = Color(1.0, 0.85, 0.0)
+		settings.font_color = Color(1, 0.85, 0)
 	elif lives <= 3:
 		settings.font_color = Color(1, 0.55, 0)
 	elif lives <= 1:
 		settings.font_color = Color(0.85, 0, 0)
 	lives_changed.emit(lives)
+
+func add_life() -> void:
+	lives += 1
+	life_text.text = "Lives: " + str(lives)
+	if lives > 5:
+		settings.font_color = Color(1, 1, 1)
+	elif lives > 3:
+		settings.font_color = Color(1, 0.85, 0)
+	else:
+		settings.font_color = Color(1, 0.55, 0)

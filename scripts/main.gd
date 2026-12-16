@@ -7,6 +7,7 @@ extends Node2D
 @onready var green_button = load("res://scenes/green_button.tscn")
 
 var lowest_life_count = 10
+var heals = 0
 var green_buttons = []
 
 # Called when the node enters the scene tree for the first time.
@@ -89,6 +90,42 @@ func _on_lives_changed(lives) -> void:
 					new_button.set_meta("Ver_Bounce", red_button.get_meta("Ver_Bounce") * -1)
 				elif i == 3:
 					new_button.set_meta("Ver_Bounce", red_button.get_meta("Ver_Bounce") * -1)
+				new_button.player_healed.connect(heal)
 			dialogue_text.text = "RED BUTTONS ARE BAD\nDON'T CLICK"
 			await get_tree().create_timer(10).timeout
 			red_button.disabled = false
+
+func heal() -> void:
+	life_counter.add_life()
+	heals += 1
+	if heals == 1:
+		red_button.disabled = true
+		dialogue_text.text = "Aha! You are now healing yourself!"
+		await get_tree().create_timer(3).timeout
+		dialogue_text.text = "Yes! Press it again!"
+		await get_tree().create_timer(2).timeout
+		dialogue_text.text = "RED BUTTONS ARE BAD\nDON'T CLICK"
+		await get_tree().create_timer(5).timeout
+		red_button.disabled = false
+	elif heals == 2:
+		red_button.disabled = true
+		dialogue_text.text = "That's right, save yourself."
+		await get_tree().create_timer(2).timeout
+		dialogue_text.text = "Sorry, but this is for your own good."
+		await get_tree().create_timer(3).timeout
+		dialogue_text.text = "RED BUTTONS ARE BAD\nDON'T CLICK"
+		await get_tree().create_timer(5).timeout
+		red_button.disabled = false
+	elif heals == 3:
+		red_button.disabled = true
+		dialogue_text.text = "See? All you wanted is to just click some buttons!"
+		await get_tree().create_timer(4).timeout
+		dialogue_text.text = "...Right?"
+		await get_tree().create_timer(2).timeout
+		dialogue_text.text = "RED BUTTONS ARE BAD\nDON'T CLICK"
+		await get_tree().create_timer(4).timeout
+		red_button.disabled = false
+	else:
+		red_button.disabled = true
+		await get_tree().create_timer(10).timeout
+		red_button.disabled = false
